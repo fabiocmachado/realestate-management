@@ -27,6 +27,10 @@ public class AgentService {
 
     @Transactional
     public AgentDTO createFirstAdmin(AgentDTO agentDTO) {
+        // Endpoint público: só pode funcionar enquanto não existir nenhum administrador.
+        if (agentRepository.existsByRole(UserRole.ADMIN)) {
+            throw new BusinessException("Já existe um administrador cadastrado");
+        }
         agentDTO.setRole(UserRole.ADMIN);
         return saveAgent(agentDTO);
     }

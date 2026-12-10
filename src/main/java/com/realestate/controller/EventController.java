@@ -56,8 +56,10 @@ public class EventController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteEvent(@PathVariable Long id) {
-        eventService.deleteEvent(id);
-        return ResponseEntity.noContent().build();
+        Agent agent = getAuthenticatedAgent();
+        return eventService.deleteEvent(id, agent)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
     }
 
     private Agent getAuthenticatedAgent() {
