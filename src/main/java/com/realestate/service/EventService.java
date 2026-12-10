@@ -43,17 +43,21 @@ public class EventService {
                 .toList();
     }
 
-    public void deleteEvent(Long id) {
-        repository.deleteById(id);
+    public boolean deleteEvent(Long id, Agent agent) {
+        return repository.findByIdAndAgent(id, agent)
+                .map(event -> {
+                    repository.delete(event);
+                    return true;
+                })
+                .orElse(false);
     }
 
     public Optional<EventDTO> updateEvent(Long id, EventDTO updatedDto, Agent agent) {
-        return repository.findById(id).map(event -> {
+        return repository.findByIdAndAgent(id, agent).map(event -> {
             event.setTitle(updatedDto.getTitle());
             event.setDescription(updatedDto.getDescription());
             event.setStartTime(updatedDto.getStart());
             event.setEndTime(updatedDto.getEnd());
-            event.setAgent(agent);
             Event updated = repository.save(event);
             return mapper.toDTO(updated);
         });

@@ -20,6 +20,8 @@ public interface AgentRepository extends JpaRepository<Agent, Long> {
 
     boolean existsByLicenseNumber(String licenseNumber);
 
+    boolean existsByRole(UserRole role);
+
     List<Agent> findAllByOrderByIdAsc();
 
     @Query("SELECT a FROM Agent a WHERE SIZE(a.prospectedProperties) > 0")
